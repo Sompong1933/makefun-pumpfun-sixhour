@@ -16,18 +16,19 @@ A breakout-breadth paper-trading bot for make.fun's "Six-Hour Pump.fun Paper Tra
 - **Guardrail pacing.** The run needs a ≥0.01 SOL round trip on at least 20 coins. When the bot's own fills or coins lag a pace set in block time, it opens tiny 0.02 SOL probe round trips on liquid curves and sells them as soon as the buy lands.
 - **Costs are the whole game.** A round trip pays ~1.25% curve fee each way plus ~0.000105 SOL of tx fee per order, so a 0.20 SOL trade needs roughly a 3% move to break even — which is why entries demand a rise already in progress from a real crowd, and exits bank winners quickly instead of riding them.
 
-## Results (frozen dev window, local sim on the kit's 24h dataset)
+## Results (frozen dev window, official `grade-local --driver process`)
 
 | metric | value |
 |---|---|
-| Net PnL | **+0.223530 SOL** (return +2.24%) |
-| Trades | 174 fills over 49 coins, 87 round trips, win rate 18.4% |
-| Max drawdown | 0.91% (bar: 50%) |
-| Guardrails | met — 49 coins hold a round trip of ≥0.01 SOL |
-| Fees | at 2× fees net PnL still +0.049 SOL |
-| Rejected / failed | 1 / 3 |
+| Net PnL | **+0.250790 SOL** (return +2.51%; 90% interval +0.031 .. +0.504 SOL) |
+| Trades | 172 fills over 48 coins, 86 round trips, win rate 18.6% |
+| Max drawdown | 0.85% (bar: 50%) |
+| Guardrails | met — 48 coins hold a round trip of ≥0.01 SOL |
+| Fees | 0.1108 SOL curve + 0.0188 SOL tx; at 2× fees net PnL still +0.119 SOL |
+| Rejected / failed | 1 / 7 |
+| Determinism | L1 regrade reproduced byte for byte |
 
-Honest caveat: the edge is thin and concentrated — a handful of runners carry the PnL, and the dev window is 24 hours of November 2–3 data while the final window is 6 fresh hours, so this is a smoke test that the bot trades sensibly and clears the guardrails, not a promise. For comparison, the kit's pilot momentum baseline loses −9.39 SOL on the same window.
+Honest caveat: the edge is thin and concentrated — the top 3 coins made 50% of the gains, and without them net PnL is +0.06 SOL. The dev window is 24 hours of November 2–3 data while the final window is 6 fresh hours, so this is a smoke test that the bot trades sensibly and clears the guardrails, not a promise. For comparison, the kit's pilot momentum baseline loses −9.39 SOL on the same window.
 
 ## Run it
 
